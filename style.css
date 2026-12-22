@@ -307,3 +307,48 @@ form button {
 .resume dd {
     margin: 0;
 }
+
+/* Download link styled as an accent-colored button */
+.resume .download a {
+    display: inline-block;
+    padding: 0.5em 1em;
+    border: 2px solid var(--color-accent);
+    border-radius: 0.5em;
+    color: var(--color-accent);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.resume .download a:hover {
+    background: var(--color-accent);
+    color: canvas;
+}
+
+/* Printing (and the PDF export): only the resume itself, always in light mode */
+@media print {
+    html {
+        color-scheme: light !important;
+    }
+
+    nav,
+    .color-scheme,
+    .resume .download {
+        display: none;
+    }
+
+    body {
+        max-width: none;
+        padding: 0;
+        font-size: 80%;
+        line-height: 1.35;
+    }
+
+    /* Keep each job or project together on one page */
+    .resume article {
+        break-inside: avoid;
+    }
+
+    @page {
+        margin: 0.4in 0.5in;
+    }
+}
